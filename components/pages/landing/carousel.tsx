@@ -89,7 +89,7 @@ const Carousel = () => {
       </div>
 
       {/* 3-Item Focused Carousel */}
-      <div className="relative w-full h-[600px] flex items-center justify-center perspective-1000">
+      <div className="relative w-full h-[500px] md:h-[600px] flex items-center justify-center perspective-1000">
         {destinations.map((dest, i) => {
           const total = destinations.length;
           // Calculate shortest effective distance (circular)
@@ -110,21 +110,21 @@ const Carousel = () => {
             transformClass = "translate-x-0 scale-100 opacity-100 z-30";
           } else if (isLeft) {
             transformClass =
-              "-translate-x-[60%] scale-[0.8] opacity-60 z-20 hover:opacity-80";
+              "-translate-x-[15%] md:-translate-x-[60%] scale-[0.9] md:scale-[0.8] opacity-60 z-20 hover:opacity-80";
           } else if (isRight) {
             transformClass =
-              "translate-x-[60%] scale-[0.8] opacity-60 z-20 hover:opacity-80";
+              "translate-x-[15%] md:translate-x-[60%] scale-[0.9] md:scale-[0.8] opacity-60 z-20 hover:opacity-80";
             // Handle buffer items for smooth wrap-around entrance/exit - keep them just off-screen
           } else if (diff > 1) {
-            transformClass = "translate-x-[120%] scale-[0.5] opacity-0 z-10";
+            transformClass = "translate-x-[200%] md:translate-x-[120%] scale-[0.5] opacity-0 z-10";
           } else if (diff < -1) {
-            transformClass = "-translate-x-[120%] scale-[0.5] opacity-0 z-10";
+            transformClass = "-translate-x-[200%] md:-translate-x-[120%] scale-[0.5] opacity-0 z-10";
           }
 
           return (
             <div
               key={i}
-              className={`absolute w-[60%] h-full transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] cursor-pointer ${transformClass}`}
+              className={`absolute w-[85%] md:w-[60%] h-full transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] cursor-pointer ${transformClass}`}
               onClick={() => {
                 if (isLeft) prevSlide();
                 if (isRight) nextSlide();

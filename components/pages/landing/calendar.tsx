@@ -58,7 +58,7 @@ const Calendar = () => {
   // No Globe Animation needed anymore
 
   return (
-    <section className="w-full mx-auto py-12 px-6 md:px-16 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+    <section className="w-full mx-auto py-12 px-4 md:px-16 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
       {/* Left Column: Trip Preview (Boarding Pass) */}
       <div className="w-full flex items-center justify-center perspective-[1000px]">
         <div className="relative w-full max-w-[380px] bg-secondary/20 backdrop-blur-2xl border border-white/10 rounded-[2rem] overflow-hidden shadow-2xl transition-transform duration-500 hover:scale-[1.02] group">
@@ -94,7 +94,7 @@ const Calendar = () => {
 
             <div className="flex justify-between items-center mb-6 mt-4">
               <div className="text-center">
-                <span className="text-4xl font-black text-foreground block">
+                <span className="text-3xl md:text-4xl font-black text-foreground block">
                   JFK
                 </span>
                 <span className="text-xs text-foreground/40 uppercase tracking-wider">
@@ -110,7 +110,7 @@ const Calendar = () => {
                 </span>
               </div>
               <div className="text-center">
-                <span className="text-4xl font-black text-foreground block">
+                <span className="text-3xl md:text-4xl font-black text-foreground block">
                   HND
                 </span>
                 <span className="text-xs text-foreground/40 uppercase tracking-wider">
@@ -180,7 +180,7 @@ const Calendar = () => {
               <span className="text-primary text-sm font-bold uppercase tracking-widest block mb-1">
                 Plan Your Trip
               </span>
-              <h2 className="text-3xl font-bold text-foreground">
+              <h2 className="text-2xl md:text-3xl font-bold text-foreground">
                 {months[currentDate.getMonth()]}{" "}
                 <span className="text-foreground/50">
                   {currentDate.getFullYear()}

@@ -81,7 +81,7 @@ export default function Hero() {
 
       <main className="grid grid-cols-1 divide-y divide-foreground/10 w-full relative">
         {/* Hero Section */}
-        <section className="relative h-screen w-full flex flex-col justify-center items-center text-center px-4 overflow-hidden">
+        <section className="relative min-h-[100dvh] w-full flex flex-col justify-center items-center text-center px-4 overflow-hidden pt-20">
           <div className="absolute inset-0 z-0">
             {/* Carousel Images */}
             {heroImages.map((src, index) => (
@@ -109,7 +109,7 @@ export default function Hero() {
               >
                 {/* Left Pair 4 (Outer) */}
                 <path
-                  className="grid-line"
+                  className="grid-line hidden md:block"
                   d="M 5 0 Q -10 50 5 100"
                   stroke="white"
                   strokeWidth="2"
@@ -192,7 +192,7 @@ export default function Hero() {
 
                 {/* Right Pair 4 (Outer) */}
                 <path
-                  className="grid-line"
+                  className="grid-line hidden md:block"
                   d="M 95 0 Q 110 50 95 100"
                   stroke="white"
                   strokeWidth="2"
@@ -203,23 +203,23 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="relative z-10 flex flex-col items-center">
-            <div className="border border-foreground/10 bg-background/30 backdrop-blur-2xl px-6 py-2 rounded-full mb-6">
-              <span className="text-primary text-xs font-bold uppercase tracking-[0.2em]">
+          <div className="relative z-10 flex flex-col items-center max-md:px-4">
+            <div className="border border-foreground/10 bg-background/30 backdrop-blur-2xl px-4 py-2 md:px-6 rounded-full mb-6">
+              <span className="text-primary text-[10px] md:text-xs font-bold uppercase tracking-[0.2em]">
                 Explore The World
               </span>
             </div>
-            <h1 className="text-6xl md:text-9xl font-bold uppercase tracking-tighter mb-4 overflow-hidden mix-blend-overlay opacity-90">
+            <h1 className="text-5xl md:text-9xl font-bold uppercase tracking-tighter mb-4 overflow-hidden mix-blend-overlay opacity-90 break-words max-w-full">
               {heroTextByWord.split("").map((char, i) => (
                 <span key={i} className="hero-text-char inline-block">
                   {char === " " ? "\u00A0" : char}
                 </span>
               ))}
             </h1>
-            <p className="hero-sub text-lg md:text-xl text-foreground/80 max-w-lg mb-8 tracking-wide">
+            <p className="hero-sub text-base md:text-xl text-foreground/80 max-w-lg mb-8 tracking-wide px-4">
               Journey beyond the map. Discover places that tell a story.
             </p>
-            <button className="hero-btn mt-4 px-8 py-4 border border-foreground/20 backdrop-blur-sm text-lg font-bold uppercase tracking-wider rounded-full hover:scale-105 hover:bg-primary hover:text-background hover:border-primary transition-all duration-300 scale-90 opacity-0 bg-background/20">
+            <button className="hero-btn mt-4 px-6 md:px-8 py-3 md:py-4 border border-foreground/20 backdrop-blur-sm text-base md:text-lg font-bold uppercase tracking-wider rounded-full hover:scale-105 hover:bg-primary hover:text-background hover:border-primary transition-all duration-300 scale-90 opacity-0 bg-background/20">
               Start Your Trip
             </button>
           </div>

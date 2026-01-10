@@ -3,6 +3,7 @@ import { useState } from "react";
 
 const Navbar = () => {
   const [isDestinationsOpen, setIsDestinationsOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const navLinks = [
     { name: "Destinations", href: "/destinations" },
@@ -30,6 +31,15 @@ const Navbar = () => {
     },
   ];
 
+  // Prevent scrolling when mobile menu is open
+  if (typeof window !== "undefined") {
+    if (isMobileMenuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "auto";
+    }
+  }
+
   return (
     <>
       <nav
@@ -38,14 +48,16 @@ const Navbar = () => {
       >
         {/* Left: Logo */}
         <div
-          className={`text-2xl font-bold tracking-tighter transition-colors duration-300 ${
-            isDestinationsOpen ? "text-primary" : "text-foreground"
+          className={`text-2xl font-bold tracking-tighter transition-colors duration-300 z-50 relative ${
+            isDestinationsOpen || isMobileMenuOpen
+              ? "text-primary"
+              : "text-foreground"
           }`}
         >
           Travel
         </div>
 
-        {/* Right: Navigation & CTA */}
+        {/* Right: Navigation & CTA (Desktop) */}
         <div
           className={`hidden md:flex items-center gap-8 px-6 pl-12 py-2 rounded-full transition-all duration-300 ${
             isDestinationsOpen
@@ -91,28 +103,63 @@ const Navbar = () => {
           </button>
         </div>
 
-        {/* Mobile Menu Toggle (Simplified placeholder) */}
-        <button className="md:hidden text-white">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            strokeWidth={1.5}
-            stroke="currentColor"
-            className="w-8 h-8"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
+        {/* Mobile Menu Toggle */}
+        <button
+          className="md:hidden text-foreground z-50 relative p-2"
+          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+        >
+          <div className="w-6 h-5 flex flex-col justify-between">
+            <span
+              className={`w-full h-0.5 bg-current transition-all duration-300 ${
+                isMobileMenuOpen ? "rotate-45 translate-y-2.5" : ""
+              }`}
             />
-          </svg>
+            <span
+              className={`w-full h-0.5 bg-current transition-all duration-300 ${
+                isMobileMenuOpen ? "opacity-0" : ""
+              }`}
+            />
+            <span
+              className={`w-full h-0.5 bg-current transition-all duration-300 ${
+                isMobileMenuOpen ? "-rotate-45 -translate-y-2" : ""
+              }`}
+            />
+          </div>
         </button>
       </nav>
 
-      {/* Mega Menu Dropdown */}
+      {/* Mobile Menu Overlay */}
       <div
-        className={`fixed top-0 left-0 w-full bg-background z-40 transition-all duration-500 ease-in-out overflow-hidden ${
+        className={`fixed inset-0 bg-background z-40 transition-all duration-500 flex flex-col items-center justify-center gap-8 md:hidden ${
+          isMobileMenuOpen
+            ? "opacity-100 pointer-events-auto"
+            : "opacity-0 pointer-events-none"
+        }`}
+      >
+        <ul className="flex flex-col items-center gap-6 text-center">
+          {navLinks.map((link) => (
+            <li key={link.name}>
+              <Link
+                href={link.href}
+                className="text-3xl font-bold text-foreground hover:text-primary transition-colors"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                {link.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <button
+          className="px-8 py-3 rounded-full text-lg font-bold bg-primary text-accent-foreground hover:shadow-[0_0_10px_rgba(255,248,212,0.8)] transition-all"
+          onClick={() => setIsMobileMenuOpen(false)}
+        >
+          Book Now
+        </button>
+      </div>
+
+      {/* Mega Menu Dropdown (Desktop) */}
+      <div
+        className={`fixed top-0 left-0 w-full bg-background z-40 transition-all duration-500 ease-in-out overflow-hidden hidden md:block ${
           isDestinationsOpen ? "h-[50vh] opacity-100" : "h-0 opacity-0"
         }`}
         onMouseEnter={() => setIsDestinationsOpen(true)}
