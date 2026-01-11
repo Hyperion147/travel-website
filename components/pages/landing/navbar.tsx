@@ -6,10 +6,10 @@ const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const navLinks = [
-    { name: "Destinations", href: "/destinations" },
+    { name: "Destinations", href: "" },
     { name: "Packages", href: "/packages" },
     { name: "About", href: "/about" },
-    { name: "Contact", href: "/contact" },
+    { name: "Contact", href: "/#cta" },
   ];
 
   const regions = [
@@ -47,15 +47,16 @@ const Navbar = () => {
         onMouseLeave={() => setIsDestinationsOpen(false)}
       >
         {/* Left: Logo */}
-        <div
+        <a
           className={`text-2xl font-bold tracking-tighter transition-colors duration-300 z-50 relative ${
             isDestinationsOpen || isMobileMenuOpen
               ? "text-primary"
               : "text-foreground"
           }`}
+          href="/"
         >
           Travel
-        </div>
+        </a>
 
         {/* Right: Navigation & CTA (Desktop) */}
         <div
@@ -92,15 +93,16 @@ const Navbar = () => {
             ))}
           </ul>
 
-          <button
-            className={`px-6 py-2 rounded-full text-sm font-bold transition-all duration-300 ${
+          <Link
+            href="/#calendar"
+            className={`px-6 py-2 rounded-full text-sm font-bold transition-all duration-300 inline-block ${
               isDestinationsOpen
                 ? "bg-primary text-accent-foreground hover:shadow-[0_0_5px_rgba(255,248,212,0.8)]"
                 : "bg-foreground text-background hover:bg-primary"
             }`}
           >
             Book Now
-          </button>
+          </Link>
         </div>
 
         {/* Mobile Menu Toggle */}
@@ -136,25 +138,86 @@ const Navbar = () => {
             : "opacity-0 pointer-events-none"
         }`}
       >
-        <ul className="flex flex-col items-center gap-6 text-center">
-          {navLinks.map((link) => (
-            <li key={link.name}>
-              <Link
-                href={link.href}
-                className="text-3xl font-bold text-foreground hover:text-primary transition-colors"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                {link.name}
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <button
-          className="px-8 py-3 rounded-full text-lg font-bold bg-primary text-accent-foreground hover:shadow-[0_0_10px_rgba(255,248,212,0.8)] transition-all"
-          onClick={() => setIsMobileMenuOpen(false)}
-        >
-          Book Now
-        </button>
+        <div className="w-full max-h-[80vh] overflow-y-auto px-6">
+          <ul className="flex flex-col items-center gap-6 text-center w-full">
+            {navLinks.map((link) => (
+              <li key={link.name} className="w-full">
+                {link.name === "Destinations" ? (
+                  <div className="flex flex-col items-center w-full">
+                    <button
+                      onClick={() => setIsDestinationsOpen(!isDestinationsOpen)}
+                      className="text-3xl font-bold text-foreground hover:text-primary transition-colors flex items-center gap-2"
+                    >
+                      {link.name}
+                      <span
+                        className={`text-sm transition-transform duration-300 ${
+                          isDestinationsOpen ? "rotate-180" : ""
+                        }`}
+                      >
+                        ▼
+                      </span>
+                    </button>
+                    {/* Cloud/Mobile Dropdown */}
+                    <div
+                      className={`overflow-hidden transition-all duration-500 w-full ${
+                        isDestinationsOpen
+                          ? "max-h-[1000px] opacity-100 mt-4"
+                          : "max-h-0 opacity-0"
+                      }`}
+                    >
+                      <div className="flex flex-col gap-6 pb-4">
+                        {regions.map((region) => (
+                          <div
+                            key={region.name}
+                            className="flex flex-col gap-2"
+                          >
+                            <h4 className="text-primary text-xs font-bold uppercase tracking-widest opacity-70">
+                              {region.name}
+                            </h4>
+                            <div className="flex flex-wrap justify-center gap-x-4 gap-y-2">
+                              {region.cities.map((city) => (
+                                <Link
+                                  key={city}
+                                  href={`/destinations/${city
+                                    .toLowerCase()
+                                    .replace(/ /g, "-")}`}
+                                  className="text-lg font-medium text-foreground/80 hover:text-primary transition-colors"
+                                  onClick={() => {
+                                    setIsMobileMenuOpen(false);
+                                    setIsDestinationsOpen(false);
+                                  }}
+                                >
+                                  {city}
+                                </Link>
+                              ))}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <Link
+                    href={link.href}
+                    className="text-3xl font-bold text-foreground hover:text-primary transition-colors"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    {link.name}
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 flex justify-center w-full">
+            <Link
+              href="/#calendar"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="px-8 py-3 rounded-full text-lg font-bold bg-primary text-accent-foreground hover:shadow-[0_0_10px_rgba(255,248,212,0.8)] transition-all"
+            >
+              Book Now
+            </Link>
+          </div>
+        </div>
       </div>
 
       {/* Mega Menu Dropdown (Desktop) */}
@@ -183,7 +246,9 @@ const Navbar = () => {
                   <div className="flex flex-col gap-4">
                     {region.cities.map((city) => (
                       <Link
-                        href={`/destinations/${city.toLowerCase()}`}
+                        href={`/destinations/${city
+                          .toLowerCase()
+                          .replace(/ /g, "-")}`}
                         key={city}
                         className="text-2xl text-foreground font-bold hover:text-primary transition-colors cursor-pointer w-fit relative group"
                       >

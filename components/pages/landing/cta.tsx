@@ -1,6 +1,9 @@
 const Cta = () => {
   return (
-    <section className="py-32 bg-background text-center relative overflow-hidden flex flex-col items-center justify-center">
+    <section
+      id="cta"
+      className="py-32 bg-background text-center relative overflow-hidden flex flex-col items-center justify-center"
+    >
       <div className="absolute inset-0 w-full h-full pointer-events-none z-10 opacity-20">
         <svg
           className="w-full h-full max-w-8xl mx-auto"

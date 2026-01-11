@@ -58,7 +58,10 @@ const Calendar = () => {
   // No Globe Animation needed anymore
 
   return (
-    <section className="w-full mx-auto py-12 px-4 md:px-16 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+    <section
+      id="calendar"
+      className="w-full mx-auto py-12 px-4 md:px-16 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center"
+    >
       {/* Left Column: Trip Preview (Boarding Pass) */}
       <div className="w-full flex items-center justify-center perspective-[1000px]">
         <div className="relative w-full max-w-[380px] bg-secondary/20 backdrop-blur-2xl border border-white/10 rounded-[2rem] overflow-hidden shadow-2xl transition-transform duration-500 hover:scale-[1.02] group">

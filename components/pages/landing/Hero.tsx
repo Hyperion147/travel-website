@@ -15,7 +15,12 @@ export default function Hero() {
   const heroTextByWord = "Explore the Unseen";
   const [currentHeroIndex, setCurrentHeroIndex] = useState(0);
 
-  const heroImages = ["/hero.png", "/beach.png", "/city.png", "/ruins.png"];
+  const heroImages = [
+    "/swiss_alps.webp",
+    "/tulum.webp",
+    "/new_york.webp",
+    "/santorini.webp",
+  ];
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -209,7 +214,7 @@ export default function Hero() {
                 Explore The World
               </span>
             </div>
-            <h1 className="text-5xl md:text-9xl font-bold uppercase tracking-tighter mb-4 overflow-hidden mix-blend-overlay opacity-90 break-words max-w-full">
+            <h1 className="text-4xl md:text-6xl lg:text-9xl font-bold uppercase tracking-tighter mb-4 overflow-hidden mix-blend-overlay opacity-90 break-words max-w-full leading-tight">
               {heroTextByWord.split("").map((char, i) => (
                 <span key={i} className="hero-text-char inline-block">
                   {char === " " ? "\u00A0" : char}
