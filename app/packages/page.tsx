@@ -127,7 +127,7 @@ export default function Packages() {
       <main className="pt-32 pb-12 px-6 md:px-12 max-w-8xl mx-auto">
         {/* Header */}
         <header className="text-center flex flex-col items-center pb-12">
-          <div className="page-header-item inline-block border border-foreground/10 bg-white/5 backdrop-blur-md px-6 py-2 rounded-full mb-6">
+          <div className="page-header-item inline-block border border-foreground/10 bg-white/5 backdrop-blur-md px-6 py-2 rounded-sm mb-6">
             <span className="text-primary text-xs font-bold uppercase tracking-[0.2em]">
               Curated Experiences
             </span>

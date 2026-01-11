@@ -84,7 +84,7 @@ const Navbar = () => {
                 >
                   {link.name}
                   <span
-                    className={`absolute -bottom-1 left-0 w-0 h-[2px] transition-all duration-300 group-hover:w-full ${
+                    className={`absolute -bottom-1 left-0 w-0 h-[2px] transition-all duration-300 group-hover:w-3/4 ${
                       isDestinationsOpen ? "bg-foreground" : "bg-background"
                     }`}
                   ></span>
@@ -253,7 +253,7 @@ const Navbar = () => {
                         className="text-2xl text-foreground font-bold hover:text-primary transition-colors cursor-pointer w-fit relative group"
                       >
                         {city}
-                        <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-primary transition-all duration-300 group-hover:w-full"></span>
+                        <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-primary transition-all duration-300 group-hover:w-3/4"></span>
                       </Link>
                     ))}
                   </div>

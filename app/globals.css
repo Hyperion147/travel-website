@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --color-slate-dark: #313647;  /* Background */
+  --color-slate-dark: #313647; /* Background */
   --color-slate-light: #435663; /* Secondary / Cards */
-  --color-sage: #a3b087;        /* Primary Accent */
-  --color-cream: #fff8d4;       /* Foreground / Text */
+  --color-sage: #a3b087; /* Primary Accent */
+  --color-cream: #fff8d4; /* Foreground / Text */
 
   /* Semantic Mappings */
   --background: var(--color-slate-dark);
   --foreground: var(--color-cream);
   --primary: var(--color-sage);
   --secondary: var(--color-slate-light);
-  
+
   /* Keeping accent for subtle interactions */
   --accent: var(--color-slate-light);
   --accent-foreground: var(--color-cream);
@@ -24,8 +24,8 @@
   --color-secondary: var(--color-slate-light);
   --color-accent: var(--color-slate-light);
   --color-accent-foreground: var(--color-cream);
-  
-  --font-sans: var(--font-geist-sans);
+
+  --font-sans: var(--font-raleway);
   --font-mono: var(--font-geist-mono);
 }
 
