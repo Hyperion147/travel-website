@@ -130,7 +130,7 @@ const Carousel = () => {
                 if (isRight) nextSlide();
               }}
             >
-              <div className="relative w-full h-full overflow-hidden bg-secondary border border-foreground/10 rounded-xl shadow-2xl">
+              <div className="relative w-full h-full overflow-hidden bg-secondary border border-foreground/10 rounded-sm shadow-2xl">
                 <Image
                   src={dest.image}
                   alt={dest.title}
@@ -151,7 +151,7 @@ const Carousel = () => {
                       : "opacity-0 translate-y-4"
                   }`}
                 >
-                  <div className="bg-background/80 backdrop-blur-sm p-4 md:p-6 rounded-xl border border-white/10 shadow-lg max-w-lg">
+                  <div className="bg-background/80 backdrop-blur-sm p-4 md:p-6 rounded-sm border border-white/10 shadow-lg max-w-lg">
                     <span className="text-primary font-mono text-xs tracking-widest uppercase mb-2 block">
                       {dest.location}
                     </span>
@@ -170,10 +170,10 @@ const Carousel = () => {
       </div>
 
       {/* Controls */}
-      <div className="flex justify-center mt-12 gap-8">
+      <div className="flex justify-center mt-12 gap-4">
         <button
           onClick={prevSlide}
-          className="w-14 h-14 flex items-center rounded-full justify-center bg-transparent border border-foreground/20 text-foreground hover:bg-primary hover:text-background hover:border-primary transition-all duration-300 group"
+          className="w-12 h-12 flex items-center rounded-sm justify-center bg-transparent border border-foreground/20 text-foreground hover:bg-primary hover:text-background hover:border-primary transition-all duration-300 group"
         >
           <span className="text-xl group-hover:-translate-x-px transition-transform">
             <FaAngleLeft />
@@ -181,7 +181,7 @@ const Carousel = () => {
         </button>
         <button
           onClick={nextSlide}
-          className="w-14 h-14 flex items-center rounded-full justify-center bg-transparent border border-foreground/20 text-foreground hover:bg-primary hover:text-background hover:border-primary transition-all duration-300 group"
+          className="w-12 h-12 flex items-center rounded-sm justify-center bg-transparent border border-foreground/20 text-foreground hover:bg-primary hover:text-background hover:border-primary transition-all duration-300 group"
         >
           <span className="text-xl group-hover:translate-x-px transition-transform">
             <FaAngleRight />

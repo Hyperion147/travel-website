@@ -144,11 +144,11 @@ export default function Packages() {
         </header>
 
         {/* Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {packages.map((pkg) => (
             <div
               key={pkg.id}
-              className="package-card group w-full bg-secondary/10 border border-foreground/5 rounded-[2rem] overflow-hidden hover:border-primary/30 hover:bg-secondary/20 transition-[border-color,background-color,box-shadow] duration-500 hover:shadow-2xl hover:shadow-primary/5 cursor-pointer flex flex-col md:flex-row h-auto md:h-[22rem]"
+              className="package-card group w-full bg-secondary/10 border border-foreground/5 rounded-sm overflow-hidden hover:border-primary/30 hover:bg-secondary/20 transition-[border-color,background-color,box-shadow] duration-500 cursor-pointer flex flex-col md:flex-row h-auto md:h-[22rem]"
             >
               {/* Image Section (Left/Top) */}
               <div className="relative w-full md:w-2/5 h-64 md:h-full overflow-hidden">
@@ -179,7 +179,7 @@ export default function Packages() {
                     {pkg.title}
                   </h2>
 
-                  <div className="flex items-center gap-3 text-foreground/70 text-sm mb-6 bg-white/5 w-fit px-3 py-1.5 rounded-lg border border-white/5">
+                  <div className="flex items-center gap-3 text-foreground/70 text-sm mb-6 bg-white/5 w-fit px-3 py-1.5 rounded-sm border border-white/5">
                     <FaHotel className="text-primary" />
                     <span className="font-medium">{pkg.hotel}</span>
                   </div>
@@ -211,7 +211,7 @@ export default function Packages() {
                     <div className="text-xs text-foreground/40 font-mono mb-2">
                       {pkg.duration}
                     </div>
-                    <button className="px-6 py-2 rounded-full bg-primary text-accent-foreground font-bold text-sm active:scale-95 transition-transform duration-300 opacity-0 group-hover:opacity-100 cursor-pointer">
+                    <button className="px-6 py-2 rounded-sm bg-primary text-accent-foreground font-bold text-sm active:scale-95 transition-transform duration-300 opacity-0 group-hover:opacity-100 cursor-pointer">
                       Book Now
                     </button>
                     {/* Button placeholder for mobile/default state if needed, but animating it in looks premium */}

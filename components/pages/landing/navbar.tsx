@@ -60,7 +60,7 @@ const Navbar = () => {
 
         {/* Right: Navigation & CTA (Desktop) */}
         <div
-          className={`hidden md:flex items-center gap-8 px-6 pl-12 py-2 rounded-full transition-all duration-300 ${
+          className={`hidden md:flex items-center gap-8 px-6 pl-12 py-2 rounded-sm transition-all duration-300 ${
             isDestinationsOpen
               ? "bg-transparent text-primary"
               : "bg-white/80 backdrop-blur-sm text-black"
@@ -95,7 +95,7 @@ const Navbar = () => {
 
           <Link
             href="/#calendar"
-            className={`px-6 py-2 rounded-full text-sm font-bold transition-all duration-300 inline-block ${
+            className={`px-6 py-2 rounded-sm text-sm font-bold transition-all duration-300 inline-block ${
               isDestinationsOpen
                 ? "bg-primary text-accent-foreground hover:shadow-[0_0_5px_rgba(255,248,212,0.8)]"
                 : "bg-foreground text-background hover:bg-primary"
@@ -212,7 +212,7 @@ const Navbar = () => {
             <Link
               href="/#calendar"
               onClick={() => setIsMobileMenuOpen(false)}
-              className="px-8 py-3 rounded-full text-lg font-bold bg-primary text-accent-foreground hover:shadow-[0_0_10px_rgba(255,248,212,0.8)] transition-all"
+              className="px-8 py-3 rounded-sm text-lg font-bold bg-primary text-accent-foreground hover:shadow-[0_0_10px_rgba(255,248,212,0.8)] transition-all"
             >
               Book Now
             </Link>

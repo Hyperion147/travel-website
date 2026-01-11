@@ -108,7 +108,7 @@ export default function DestinationPage({
         </div>
 
         <div className="relative z-10 text-center px-4 max-w-4xl mx-auto mt-20">
-          <div className="hero-text inline-flex items-center gap-2 border border-foreground/20 bg-background/20 backdrop-blur-md px-4 py-1 rounded-full mb-6">
+          <div className="hero-text inline-flex items-center gap-2 border border-foreground/20 bg-background/20 backdrop-blur-md px-4 py-1 rounded-sm mb-6">
             <FaMapMarkerAlt className="text-primary" />
             <span className="text-sm font-bold uppercase tracking-widest">
               {destination.region}
@@ -140,7 +140,7 @@ export default function DestinationPage({
               {destination.features.map((feat) => (
                 <span
                   key={feat}
-                  className="px-4 py-2 bg-secondary/10 rounded-full text-sm font-bold text-primary border border-primary/20 flex items-center gap-2"
+                  className="px-4 py-2 bg-secondary/10 rounded-sm text-sm font-bold text-primary border border-primary/20 flex items-center gap-2"
                 >
                   <FaCheckCircle className="text-xs" /> {feat}
                 </span>
@@ -150,7 +150,7 @@ export default function DestinationPage({
 
           {/* Sticky Sidebar / Booking Card */}
           <div className="lg:col-span-4 relative">
-            <div className="content-section sticky top-24 bg-secondary/10 border border-foreground/5 backdrop-blur-sm p-8 rounded-3xl">
+            <div className="content-section sticky top-24 bg-secondary/10 border border-foreground/5 backdrop-blur-sm p-8 rounded-sm">
               <div className="flex justify-between items-start mb-6">
                 <div>
                   <p className="text-xs text-foreground/50 font-bold uppercase tracking-wider mb-1">
@@ -160,7 +160,7 @@ export default function DestinationPage({
                     {destination.priceStart}
                   </h3>
                 </div>
-                <div className="flex items-center gap-1 bg-background/50 px-3 py-1 rounded-full border border-foreground/5">
+                <div className="flex items-center gap-1 bg-background/50 px-3 py-1 rounded-sm border border-foreground/5">
                   <FaStar className="text-yellow-500 text-sm" />
                   <span className="font-bold text-sm">
                     {destination.rating}
@@ -173,7 +173,7 @@ export default function DestinationPage({
                 packages designed for luxury and comfort.
               </p>
 
-              <button className="w-full py-4 rounded-full bg-primary text-accent-foreground font-bold hover:scale-105 active:scale-95 transition-all shadow-lg hover:shadow-primary/20 mb-4 flex items-center justify-center gap-2 group">
+              <button className="w-full py-4 rounded-sm bg-primary text-accent-foreground font-bold hover:scale-105 active:scale-95 transition-all shadow-lg hover:shadow-primary/20 mb-4 flex items-center justify-center gap-2 group">
                 Book Now{" "}
                 <FaArrowRight className="group-hover:translate-x-1 transition-transform" />
               </button>
@@ -196,7 +196,7 @@ export default function DestinationPage({
             {destination.attractions.map((attraction, i) => (
               <div
                 key={i}
-                className="attraction-card aspect-square relative rounded-3xl overflow-hidden group cursor-pointer border border-foreground/5"
+                className="attraction-card aspect-square relative rounded-sm overflow-hidden group cursor-pointer border border-foreground/5"
               >
                 <Image
                   src={

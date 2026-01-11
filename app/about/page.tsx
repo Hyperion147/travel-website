@@ -74,7 +74,7 @@ export default function About() {
       <main className="pt-32 pb-20 px-6 md:px-12 max-w-7xl mx-auto">
         {/* Header Section */}
         <header className="text-center mb-20 max-w-4xl mx-auto">
-          <div className="about-header inline-block border border-foreground/10 bg-white/5 backdrop-blur-md px-6 py-2 rounded-full mb-6">
+          <div className="about-header inline-block border border-foreground/10 bg-white/5 backdrop-blur-md px-6 py-2 rounded-sm mb-6">
             <span className="text-primary text-xs font-bold uppercase tracking-[0.2em]">
               Our Story
             </span>
@@ -94,7 +94,7 @@ export default function About() {
         </header>
 
         {/* Hero Image */}
-        <div className="relative w-full h-[60vh] rounded-[3rem] overflow-hidden mb-24 border border-foreground/5 shadow-2xl">
+        <div className="relative w-full h-[60vh] rounded-sm overflow-hidden mb-24 border border-foreground/5 shadow-2xl">
           <Image
             src="/travel_team.webp"
             alt="Travel Team"
@@ -160,7 +160,7 @@ export default function About() {
             ].map((val, i) => (
               <div
                 key={i}
-                className="value-card p-8 rounded-3xl bg-secondary/10 border border-foreground/5 hover:bg-secondary/20 transition-colors"
+                className="value-card p-8 rounded-sm bg-secondary/10 border border-foreground/5 hover:bg-secondary/20 transition-colors"
               >
                 <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mb-6 text-primary font-bold">
                   0{i + 1}

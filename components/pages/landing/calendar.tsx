@@ -64,7 +64,7 @@ const Calendar = () => {
     >
       {/* Left Column: Trip Preview (Boarding Pass) */}
       <div className="w-full flex items-center justify-center perspective-[1000px]">
-        <div className="relative w-full max-w-[380px] bg-secondary/20 backdrop-blur-2xl border border-white/10 rounded-[2rem] overflow-hidden shadow-2xl transition-transform duration-500 hover:scale-[1.02] group">
+        <div className="relative w-full max-w-[380px] bg-secondary/20 backdrop-blur-2xl border border-white/10 rounded-sm overflow-hidden shadow-2xl transition-transform duration-500 hover:scale-[1.02] group">
           {/* Top Image Section */}
           <div className="relative h-40 w-full overflow-hidden">
             <div className="absolute inset-0 bg-secondary/50 z-10"></div>
@@ -172,7 +172,7 @@ const Calendar = () => {
 
       {/* Right Column: Calendar */}
       <div className="w-full max-w-xl mx-auto">
-        <div className="bg-secondary/30 backdrop-blur-xl border border-foreground/10 p-6 rounded-[2rem] shadow-2xl relative overflow-hidden">
+        <div className="bg-secondary/30 backdrop-blur-xl border border-foreground/10 p-6 rounded-sm shadow-2xl relative overflow-hidden">
           {/* Decorative blurred blobs */}
           <div className="absolute -top-20 -right-20 w-60 h-60 bg-primary/10 rounded-full blur-[50px] pointer-events-none"></div>
           <div className="absolute -bottom-20 -left-20 w-60 h-60 bg-foreground/5 rounded-full blur-[50px] pointer-events-none"></div>
@@ -193,13 +193,13 @@ const Calendar = () => {
             <div className="flex gap-2">
               <button
                 onClick={prevMonth}
-                className="w-10 h-10 flex items-center justify-center rounded-full border border-foreground/10 hover:bg-primary hover:text-background hover:border-primary transition-colors text-foreground"
+                className="w-10 h-10 flex items-center justify-center rounded-sm border border-foreground/10 hover:bg-primary hover:text-background hover:border-primary transition-colors text-foreground"
               >
                 <FaChevronLeft />
               </button>
               <button
                 onClick={nextMonth}
-                className="w-10 h-10 flex items-center justify-center rounded-full border border-foreground/10 hover:bg-primary hover:text-background hover:border-primary transition-colors text-foreground"
+                className="w-10 h-10 flex items-center justify-center rounded-sm border border-foreground/10 hover:bg-primary hover:text-background hover:border-primary transition-colors text-foreground"
               >
                 <FaChevronRight />
               </button>
@@ -239,7 +239,7 @@ const Calendar = () => {
                   key={date}
                   onClick={() => handleDateClick(date)}
                   className={`
-                                        aspect-square flex items-center justify-center rounded-full text-sm font-bold transition-all duration-300 relative group
+                                        aspect-square w-16 flex items-center justify-center rounded-sm text-sm font-bold transition-all duration-300 relative group
                                         ${
                                           isSelected
                                             ? "bg-primary text-background shadow-[0_0_15px_rgba(163,176,135,0.5)] scale-105 z-10"

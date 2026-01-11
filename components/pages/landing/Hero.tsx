@@ -209,7 +209,7 @@ export default function Hero() {
           </div>
 
           <div className="relative z-10 flex flex-col items-center max-md:px-4">
-            <div className="border border-foreground/10 bg-background/30 backdrop-blur-2xl px-4 py-2 md:px-6 rounded-full mb-6">
+            <div className="border border-foreground/10 bg-background/60 backdrop-blur-3xl px-4 py-2 md:px-6 rounded-full mb-6">
               <span className="text-primary text-[10px] md:text-xs font-bold uppercase tracking-[0.2em]">
                 Explore The World
               </span>
@@ -224,7 +224,7 @@ export default function Hero() {
             <p className="hero-sub text-base md:text-xl text-foreground/80 max-w-lg mb-8 tracking-wide px-4">
               Journey beyond the map. Discover places that tell a story.
             </p>
-            <button className="hero-btn mt-4 px-6 md:px-8 py-3 md:py-4 border border-foreground/20 backdrop-blur-sm text-base md:text-lg font-bold uppercase tracking-wider rounded-full hover:scale-105 hover:bg-primary hover:text-background hover:border-primary transition-all duration-300 scale-90 opacity-0 bg-background/20">
+            <button className="hero-btn mt-4 px-6 md:px-8 py-3 md:py-4 border border-foreground/20 backdrop-blur-sm text-base md:text-lg font-bold uppercase tracking-wider rounded-sm hover:scale-105 hover:bg-primary hover:text-background hover:border-primary transition-all duration-300 scale-90 opacity-0 bg-background/20">
               Start Your Trip
             </button>
           </div>

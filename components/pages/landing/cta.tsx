@@ -108,7 +108,7 @@ const Cta = () => {
       </div>
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full pointer-events-none bg-secondary/10 blur-3xl"></div>
       <div className="relative z-10 w-full max-w-4xl mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center border border-foreground/10 p-8 rounded-3xl bg-secondary/20 backdrop-blur-sm">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center border border-foreground/10 p-8 rounded-sm bg-secondary/20 backdrop-blur-sm">
           <div className="text-left">
             <h2 className="text-4xl md:text-5xl font-bold mb-4 tracking-tighter">
               Ready to Go?
@@ -121,9 +121,9 @@ const Cta = () => {
             <input
               type="email"
               placeholder="Enter your email"
-              className="px-6 py-3 rounded-full bg-background border border-foreground/10 focus:outline-none focus:border-primary text-foreground w-full transition-colors"
+              className="px-6 py-3 rounded-sm bg-background border border-foreground/10 focus:outline-none focus:border-primary text-foreground w-full transition-colors"
             />
-            <button className="px-8 py-3 rounded-full bg-primary text-background font-bold hover:bg-foreground hover:text-background transition-all whitespace-nowrap shadow-[0_0_10px_rgba(163,176,135,0.3)] hover:shadow-[0_0_20px_rgba(255,248,212,0.5)]">
+            <button className="px-8 py-3 rounded-sm bg-primary text-background font-bold hover:bg-foreground hover:text-background transition-all whitespace-nowrap shadow-[0_0_10px_rgba(163,176,135,0.3)] hover:shadow-[0_0_20px_rgba(255,248,212,0.5)]">
               Sign Up
             </button>
             <p className="text-xs text-foreground/40 text-center">
