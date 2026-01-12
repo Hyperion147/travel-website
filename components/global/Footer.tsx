@@ -11,7 +11,7 @@ import {
 
 export default function Footer() {
   return (
-    <footer className="bg-black text-white/80 border-t border-white/10 font-sans">
+    <footer className="bg-primary text-white/80 border-t border-white/10 font-sans">
       <div className="max-w-7xl mx-auto px-6 py-16 md:px-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
           {/* Brand Column */}
@@ -20,7 +20,8 @@ export default function Footer() {
               href="/"
               className="text-2xl font-bold tracking-tighter text-white"
             >
-              <img src="/logos/translogo.png" alt="" className="w-40" />
+              {/* <img src="/logos/translogo.png" alt="" className="w-40" /> */}
+              Navixo Travel
             </Link>
             <p className="text-sm leading-relaxed text-white/60">
               Curating exceptional journeys across India. We believe in travel
@@ -32,7 +33,7 @@ export default function Footer() {
                   <a
                     key={i}
                     href="#"
-                    className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary hover:text-black transition-colors duration-300"
+                    className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-foreground transition-colors duration-300"
                   >
                     <Icon size={14} />
                   </a>
@@ -56,7 +57,7 @@ export default function Footer() {
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="hover:text-primary transition-colors flex items-center gap-2 group"
+                    className="hover:text-foreground transition-colors flex items-center gap-2 group"
                   >
                     <span className="w-1 h-1 bg-white/30 rounded-full group-hover:bg-primary transition-colors" />
                     {link.label}
@@ -81,7 +82,7 @@ export default function Footer() {
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="hover:text-primary transition-colors"
+                    className="hover:text-foreground transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -108,13 +109,13 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-4">
                 <FaPhone className="text-primary shrink-0" />
-                <a href="tel:+919876543210" className="hover:text-primary">
+                <a href="tel:+919876543210" className="hover:text-foreground">
                   +91 987 654 3210
                 </a>
               </li>
               <li className="flex items-center gap-4">
                 <FaEnvelope className="text-primary shrink-0" />
-                <a href="#" className="hover:text-primary">
+                <a href="#" className="hover:text-foreground">
                   hello@navixotravel.com
                 </a>
               </li>
