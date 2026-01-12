@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -21,7 +21,7 @@ const regions = [
   "East & North East",
 ];
 
-export default function DestinationsIndex() {
+function DestinationsContent() {
   const container = useRef<HTMLDivElement>(null);
   const searchParams = useSearchParams();
   const [activeRegion, setActiveRegion] = useState("All");
@@ -166,5 +166,13 @@ export default function DestinationsIndex() {
         </div>
       </section>
     </div>
+  );
+}
+
+export default function DestinationsIndex() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-background" />}>
+      <DestinationsContent />
+    </Suspense>
   );
 }
