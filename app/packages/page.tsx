@@ -241,7 +241,7 @@ const regions = [
 ];
 // Extract unique cities based on current packages
 const cities = [
-  "All Cities",
+  "All Locations",
   ...Array.from(new Set(packagesData.map((p) => p.city))),
 ];
 
