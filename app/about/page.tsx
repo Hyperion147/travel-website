@@ -135,11 +135,11 @@ export default function About() {
 
         {/* Mission / Values Section */}
         <section className="mb-20">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-12">
-            <h2 className="text-4xl font-bold max-w-md leading-tight">
+          <div className="flex flex-col md:flex-row justify-between md:items-end mb-8 md:mb-12">
+            <h2 className="text-xl md:text-4xl font-bold max-w-md leading-tight">
               Guided by our <span className="text-primary">Core Values</span>
             </h2>
-            <p className="text-foreground/50 max-w-sm text-right mt-4 md:mt-0">
+            <p className="text-foreground/50 max-w-sm text-left mt-4 md:mt-0">
               Every trip we plan is rooted in these fundamental principles.
             </p>
           </div>

@@ -13,7 +13,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function Hero() {
   const container = useRef<HTMLDivElement>(null);
-  const heroTextByWord = "Explore the Unseen";
+
   const [currentHeroIndex, setCurrentHeroIndex] = useState(0);
   const heroImages = [
     "https://images.unsplash.com/photo-1564507592333-c60657eea523?q=80&w=1920",
@@ -217,12 +217,28 @@ export default function Hero() {
                 Explore India
               </span>
             </div>
-            <h1 className="text-4xl md:text-6xl lg:text-9xl font-bold uppercase tracking-tighter mb-4 overflow-hidden mix-blend-overlay opacity-90 wrap-break-word max-w-full leading-tight">
-              {heroTextByWord.split("").map((char, i) => (
-                <span key={i} className="hero-text-char inline-block">
-                  {char === " " ? "\u00A0" : char}
-                </span>
-              ))}
+            <h1 className="text-5xl md:text-6xl lg:text-9xl font-bold uppercase tracking-tighter mb-4 overflow-hidden mix-blend-overlay opacity-90 max-w-full leading-[0.85] md:leading-tight flex flex-col md:block items-center justify-center">
+              <span className="inline-block">
+                {"Explore".split("").map((char, i) => (
+                  <span
+                    key={`explore-${i}`}
+                    className="hero-text-char inline-block"
+                  >
+                    {char}
+                  </span>
+                ))}
+              </span>
+              <span className="hidden md:inline-block">&nbsp;</span>
+              <span className="inline-block">
+                {"the Unseen".split("").map((char, i) => (
+                  <span
+                    key={`unseen-${i}`}
+                    className="hero-text-char inline-block"
+                  >
+                    {char === " " ? "\u00A0" : char}
+                  </span>
+                ))}
+              </span>
             </h1>
             <p className="hero-sub text-base md:text-xl text-foreground/80 max-w-lg mb-8 tracking-wide px-4">
               Journey beyond the map. Discover places that tell a story.
