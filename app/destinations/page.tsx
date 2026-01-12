@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -22,7 +23,15 @@ const regions = [
 
 export default function DestinationsIndex() {
   const container = useRef<HTMLDivElement>(null);
+  const searchParams = useSearchParams();
   const [activeRegion, setActiveRegion] = useState("All");
+
+  useEffect(() => {
+    const regionParam = searchParams.get("region");
+    if (regionParam && regions.includes(regionParam)) {
+      setActiveRegion(regionParam);
+    }
+  }, [searchParams]);
 
   const filteredDestinations =
     activeRegion === "All"

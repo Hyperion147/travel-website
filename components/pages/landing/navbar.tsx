@@ -203,34 +203,26 @@ const Navbar = () => {
                           : "max-h-0 opacity-0"
                       }`}
                     >
-                      <div className="flex flex-col gap-6 pb-4">
+                      <div className="grid grid-cols-2 gap-4 pb-4 text-left">
                         {regions.map((region) => (
-                          <div
+                          <Link
                             key={region.name}
-                            className="flex flex-col gap-2"
+                            href={`/destinations?region=${encodeURIComponent(
+                              region.name
+                            )}`}
+                            className="flex flex-col gap-2 p-3 rounded-sm bg-secondary/5 border border-foreground/5 hover:bg-primary/10 transition-colors group"
+                            onClick={() => {
+                              setIsMobileMenuOpen(false);
+                              setIsDestinationsOpen(false);
+                            }}
                           >
-                            <h4 className="text-primary text-xs font-bold uppercase tracking-widest opacity-70">
+                            <h4 className="text-foreground text-sm font-bold uppercase tracking-wider group-hover:text-primary transition-colors">
                               {region.name}
                             </h4>
-                            <div className="flex flex-wrap justify-center gap-x-4 gap-y-2">
-                              {region.cities.map((city) => (
-                                <Link
-                                  key={city}
-                                  href={`/destinations/${city
-                                    .toLowerCase()
-                                    .replace(/ & /g, "-")
-                                    .replace(/ /g, "-")}`}
-                                  className="text-lg font-medium text-foreground/80 hover:text-primary transition-colors"
-                                  onClick={() => {
-                                    setIsMobileMenuOpen(false);
-                                    setIsDestinationsOpen(false);
-                                  }}
-                                >
-                                  {city}
-                                </Link>
-                              ))}
-                            </div>
-                          </div>
+                            <span className="text-xs text-foreground/50 group-hover:text-primary/80">
+                              Explore &rarr;
+                            </span>
+                          </Link>
                         ))}
                       </div>
                     </div>
