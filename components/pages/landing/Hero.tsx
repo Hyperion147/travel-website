@@ -6,7 +6,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Navbar from "./navbar";
 import Carousel from "./carousel";
 import Cta from "./cta";
-import Calendar from "./calendar";
+import Footer from "@/components/global/Footer";
+import Link from "next/link";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -14,12 +15,17 @@ export default function Hero() {
   const container = useRef<HTMLDivElement>(null);
   const heroTextByWord = "Explore the Unseen";
   const [currentHeroIndex, setCurrentHeroIndex] = useState(0);
-
   const heroImages = [
-    "/swiss_alps.webp",
-    "/tulum.webp",
-    "/new_york.webp",
-    "/santorini.webp",
+    "https://images.unsplash.com/photo-1564507592333-c60657eea523?q=80&w=1920",
+    "https://images.unsplash.com/photo-1677211352662-30e7775c7ce8?q=80&w=1920",
+    "https://images.unsplash.com/photo-1628104595861-6d0937a4421b?q=80&w=1920",
+    "https://images.unsplash.com/photo-1651073231492-169afcf84f36?q=80&w=1920",
+    "https://images.unsplash.com/photo-1606298855672-3efb63017be8?q=80&w=1920",
+    "https://images.unsplash.com/photo-1707893013488-51672ef83425?q=80&w=1920", // Kerala
+    "https://images.unsplash.com/photo-1665413793441-13aedeb062d3?q=80&w=1920", // Varanasi
+    "https://images.unsplash.com/photo-1658406991919-b5ec4b6adb3f?q=80&w=1920", // Ladakh
+    "https://images.unsplash.com/photo-1706961121783-4ae6c933983a?q=80&w=1920", // Jaipur
+    "https://images.unsplash.com/photo-1729922141827-ba9163bfb884?q=80&w=1920", // Rishikesh
   ];
 
   useEffect(() => {
@@ -86,7 +92,7 @@ export default function Hero() {
 
       <main className="grid grid-cols-1 divide-y divide-foreground/10 w-full relative">
         {/* Hero Section */}
-        <section className="relative min-h-[100dvh] w-full flex flex-col justify-center items-center text-center px-4 overflow-hidden pt-20">
+        <section className="relative min-h-dvh w-full flex flex-col justify-center items-center text-center px-4 overflow-hidden pt-20">
           <div className="absolute inset-0 z-0">
             {/* Carousel Images */}
             {heroImages.map((src, index) => (
@@ -101,7 +107,7 @@ export default function Hero() {
                 priority={index === 0}
               />
             ))}
-            <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-transparent to-background"></div>
+            <div className="absolute inset-0 bg-linear-to-b from-background/30 via-transparent to-background"></div>
 
             {/* Globe/Grid Lines Overlay */}
             <div className="absolute inset-0 w-full h-full pointer-events-none z-10 opacity-20">
@@ -211,10 +217,10 @@ export default function Hero() {
           <div className="relative z-10 flex flex-col items-center max-md:px-4">
             <div className="border border-foreground/10 bg-background/60 backdrop-blur-3xl px-4 py-2 md:px-6 rounded-full mb-6">
               <span className="text-primary text-[10px] md:text-xs font-bold uppercase tracking-[0.2em]">
-                Explore The World
+                Explore India
               </span>
             </div>
-            <h1 className="text-4xl md:text-6xl lg:text-9xl font-bold uppercase tracking-tighter mb-4 overflow-hidden mix-blend-overlay opacity-90 break-words max-w-full leading-tight">
+            <h1 className="text-4xl md:text-6xl lg:text-9xl font-bold uppercase tracking-tighter mb-4 overflow-hidden mix-blend-overlay opacity-90 wrap-break-word max-w-full leading-tight">
               {heroTextByWord.split("").map((char, i) => (
                 <span key={i} className="hero-text-char inline-block">
                   {char === " " ? "\u00A0" : char}
@@ -224,17 +230,19 @@ export default function Hero() {
             <p className="hero-sub text-base md:text-xl text-foreground/80 max-w-lg mb-8 tracking-wide px-4">
               Journey beyond the map. Discover places that tell a story.
             </p>
-            <button className="hero-btn mt-4 px-6 md:px-8 py-3 md:py-4 border border-foreground/20 backdrop-blur-sm text-base md:text-lg font-bold uppercase tracking-wider rounded-sm hover:scale-105 hover:bg-primary hover:text-background hover:border-primary transition-all duration-300 scale-90 opacity-0 bg-background/20">
-              Start Your Trip
-            </button>
+            <Link href="/packages">
+              <button className="hero-btn mt-4 px-6 md:px-8 py-3 md:py-4 border border-foreground/20 backdrop-blur-sm text-base md:text-lg font-bold uppercase tracking-wider rounded-sm hover:scale-105 hover:bg-primary hover:text-background hover:border-primary transition-all duration-300 scale-90 opacity-0 bg-background/20">
+                Start Your Trip
+              </button>
+            </Link>
           </div>
         </section>
 
         <Carousel />
 
-        <Calendar />
-
         <Cta />
+
+        <Footer />
       </main>
     </div>
   );

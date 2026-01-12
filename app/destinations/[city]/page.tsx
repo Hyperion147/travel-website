@@ -199,17 +199,15 @@ export default function DestinationPage({
                 className="attraction-card aspect-square relative rounded-sm overflow-hidden group cursor-pointer border border-foreground/5"
               >
                 <Image
-                  src={
-                    destination.image
-                  } /* Placeholder reuse for demo, ideally specific img */
-                  alt={attraction}
+                  src={attraction.image}
+                  alt={attraction.name}
                   fill
                   className="object-cover transition-transform duration-700 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-80" />
                 <div className="absolute bottom-0 left-0 w-full p-6 translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
                   <h3 className="text-xl font-bold text-white mb-1">
-                    {attraction}
+                    {attraction.name}
                   </h3>
                   <p className="text-xs text-white/60 uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">
                     Explore

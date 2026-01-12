@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { useState } from "react";
+import { FaAngleRight, FaArrowRight, FaArrowRightArrowLeft } from "react-icons/fa6";
 
 const Navbar = () => {
   const [isDestinationsOpen, setIsDestinationsOpen] = useState(false);
@@ -14,20 +15,38 @@ const Navbar = () => {
 
   const regions = [
     {
-      name: "Europe",
-      cities: ["Paris", "Rome", "London", "Berlin", "Santorini"],
+      name: "North India",
+      cities: [
+        "Jammu & Kashmir",
+        "Himachal Pradesh",
+        "Punjab",
+        "Uttarakhand",
+        "Ladakh",
+      ],
     },
     {
-      name: "Asia",
-      cities: ["Tokyo", "Bali", "Dubai", "Kyoto", "Singapore"],
+      name: "South India",
+      cities: [
+        "Kerala",
+        "Tamil Nadu",
+        "Karnataka",
+        "Telangana",
+        "Andhra Pradesh",
+      ],
     },
     {
-      name: "Americas",
-      cities: ["New York", "Los Angeles", "Cancun", "Rio de Janeiro"],
+      name: "West & Central",
+      cities: ["Goa", "Rajasthan", "Gujarat", "Maharashtra", "Madhya Pradesh"],
     },
     {
-      name: "Oceania",
-      cities: ["Sydney", "Melbourne", "Auckland", "Bora Bora"],
+      name: "East & North East",
+      cities: [
+        "West Bengal",
+        "Sikkim",
+        "Meghalaya",
+        "Assam",
+        "Arunachal Pradesh",
+      ],
     },
   ];
 
@@ -43,7 +62,7 @@ const Navbar = () => {
   return (
     <>
       <nav
-        className="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-6 py-4 md:px-24 transition-colors duration-300"
+        className="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-6 pt-4 md:px-24 transition-colors duration-300"
         onMouseLeave={() => setIsDestinationsOpen(false)}
       >
         {/* Left: Logo */}
@@ -180,6 +199,7 @@ const Navbar = () => {
                                   key={city}
                                   href={`/destinations/${city
                                     .toLowerCase()
+                                    .replace(/ & /g, "-")
                                     .replace(/ /g, "-")}`}
                                   className="text-lg font-medium text-foreground/80 hover:text-primary transition-colors"
                                   onClick={() => {
@@ -222,43 +242,62 @@ const Navbar = () => {
 
       {/* Mega Menu Dropdown (Desktop) */}
       <div
-        className={`fixed top-0 left-0 w-full bg-background z-40 transition-all duration-500 ease-in-out overflow-hidden hidden md:block ${
-          isDestinationsOpen ? "h-[50vh] opacity-100" : "h-0 opacity-0"
+        className={`fixed top-0 left-0 w-full min-h-[50vh] bg-background/95 backdrop-blur-3xl z-40 transition-all duration-500 cubic-bezier(0.4, 0, 0.2, 1) overflow-hidden hidden md:block border-b border-white/10 shadow-2xl ${
+          isDestinationsOpen
+            ? "translate-y-0 opacity-100 visible"
+            : "-translate-y-4 opacity-0 invisible"
         }`}
         onMouseEnter={() => setIsDestinationsOpen(true)}
         onMouseLeave={() => setIsDestinationsOpen(false)}
       >
-        <div className="h-full w-full flex items-center justify-start px-16">
-          <div className="max-w-7xl w-full h-full">
-            <div className="grid grid-cols-4 w-full h-full">
+        <div className="h-full w-full flex items-start justify-center pt-28 pb-12">
+          <div className="max-w-7xl w-full px-6">
+            <div className="grid grid-cols-4 gap-12">
               {regions.map((region, i) => (
                 <div
                   key={region.name}
-                  className={`h-full pt-32 px-8 ${
+                  className={`space-y-6 ${
                     i !== regions.length - 1
-                      ? "border-r border-foreground/10"
+                      ? "border-r border-white/5 pr-8"
                       : ""
                   }`}
                 >
-                  <h3 className="text-primary text-sm font-bold uppercase tracking-widest mb-8">
+                  <h3 className="text-primary text-sm font-bold uppercase tracking-[0.2em] flex items-center gap-2">
+                    <span className="w-8 h-[1px] bg-primary/50"></span>
                     {region.name}
                   </h3>
-                  <div className="flex flex-col gap-4">
+                  <div className="flex flex-col gap-3">
                     {region.cities.map((city) => (
                       <Link
                         href={`/destinations/${city
                           .toLowerCase()
+                          .replace(/ & /g, "-")
                           .replace(/ /g, "-")}`}
                         key={city}
-                        className="text-2xl text-foreground font-bold hover:text-primary transition-colors cursor-pointer w-fit relative group"
+                        className="group flex items-center justify-between text-xl text-foreground/80 hover:text-foreground font-light transition-all duration-300"
                       >
-                        {city}
-                        <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-primary transition-all duration-300 group-hover:w-3/4"></span>
+                        <span>{city}</span>
+                        <span className="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-primary">
+                          <FaAngleRight className="w-3 h-3" />
+                        </span>
                       </Link>
                     ))}
                   </div>
                 </div>
               ))}
+            </div>
+            {/* Featured Image/Promo Area - Optional addition for "wow" factor */}
+            <div className="mt-12 w-full h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+            <div className="mt-8 flex justify-center">
+              <Link
+                href="/destinations"
+                className="text-sm text-muted-foreground hover:text-primary transition-colors flex items-center gap-2 group"
+              >
+                Explore all destinations
+                <span className="group-hover:translate-x-1 transition-transform">
+                  <FaArrowRight className="w-3 h-3" />
+                </span>
+              </Link>
             </div>
           </div>
         </div>
