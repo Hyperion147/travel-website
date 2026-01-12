@@ -16,7 +16,7 @@ const Cta = () => {
           <path
             className="grid-line"
             d="M 5 0 Q -10 50 5 100"
-            stroke="white"
+            stroke="black"
             strokeWidth="0.5"
             strokeOpacity="0.6"
             vectorEffect="non-scaling-stroke"
@@ -26,7 +26,7 @@ const Cta = () => {
           <path
             className="grid-line"
             d="M 16 0 Q 8 50 16 100"
-            stroke="white"
+            stroke="black"
             strokeWidth="0.5"
             strokeOpacity="0.6"
             vectorEffect="non-scaling-stroke"
@@ -36,7 +36,7 @@ const Cta = () => {
           <path
             className="grid-line"
             d="M 27 0 Q 22 50 27 100"
-            stroke="white"
+            stroke="black"
             strokeWidth="0.5"
             strokeOpacity="0.6"
             vectorEffect="non-scaling-stroke"
@@ -46,7 +46,7 @@ const Cta = () => {
           <path
             className="grid-line"
             d="M 39 0 Q 36 50 39 100"
-            stroke="white"
+            stroke="black"
             strokeWidth="0.5"
             strokeOpacity="0.6"
             vectorEffect="non-scaling-stroke"
@@ -59,7 +59,7 @@ const Cta = () => {
             y1="0"
             x2="50"
             y2="100"
-            stroke="white"
+            stroke="black"
             strokeWidth="0.5"
             strokeOpacity="0.6"
             vectorEffect="non-scaling-stroke"
@@ -69,7 +69,7 @@ const Cta = () => {
           <path
             className="grid-line"
             d="M 61 0 Q 64 50 61 100"
-            stroke="white"
+            stroke="black"
             strokeWidth="0.5"
             strokeOpacity="0.6"
             vectorEffect="non-scaling-stroke"
@@ -79,7 +79,7 @@ const Cta = () => {
           <path
             className="grid-line"
             d="M 73 0 Q 78 50 73 100"
-            stroke="white"
+            stroke="black"
             strokeWidth="0.5"
             strokeOpacity="0.6"
             vectorEffect="non-scaling-stroke"
@@ -89,7 +89,7 @@ const Cta = () => {
           <path
             className="grid-line"
             d="M 84 0 Q 92 50 84 100"
-            stroke="white"
+            stroke="black"
             strokeWidth="0.5"
             strokeOpacity="0.6"
             vectorEffect="non-scaling-stroke"
@@ -99,7 +99,7 @@ const Cta = () => {
           <path
             className="grid-line"
             d="M 95 0 Q 110 50 95 100"
-            stroke="white"
+            stroke="black"
             strokeWidth="0.5"
             strokeOpacity="0.6"
             vectorEffect="non-scaling-stroke"

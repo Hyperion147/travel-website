@@ -1,38 +1,39 @@
 @import "tailwindcss";
 
 :root {
-  --color-slate-dark: #313647; /* Background */
-  --color-slate-light: #435663; /* Secondary / Cards */
-  --color-sage: #a3b087; /* Primary Accent */
-  --color-cream: #fff8d4; /* Foreground / Text */
+  /* Core Palette */
+  --color-teal: #118d89;
+  --color-off-white: #f8f9fa; /* Off-white for background */
+  --color-black: #111111;     /* Black for text */
+  --color-white: #ffffff;     /* White for cards/secondary */
 
   /* Semantic Mappings */
-  --background: var(--color-slate-dark);
-  --foreground: var(--color-cream);
-  --primary: var(--color-sage);
-  --secondary: var(--color-slate-light);
-
-  /* Keeping accent for subtle interactions */
-  --accent: var(--color-slate-light);
-  --accent-foreground: var(--color-cream);
+  --background: var(--color-off-white);
+  --foreground: var(--color-black);
+  --primary: var(--color-teal);
+  --secondary: var(--color-white); 
+  
+  --accent: var(--color-teal);
+  --accent-foreground: var(--color-white);
 }
 
 @theme inline {
-  --color-background: var(--color-slate-dark);
-  --color-foreground: var(--color-cream);
-  --color-primary: var(--color-sage);
-  --color-secondary: var(--color-slate-light);
-  --color-accent: var(--color-slate-light);
-  --color-accent-foreground: var(--color-cream);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
 
   --font-sans: var(--font-raleway);
   --font-mono: var(--font-geist-mono);
 }
 
+/* Enforcing the light theme across all preferences for now as per "change theme of whole website" request */
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: var(--color-slate-dark);
-    --foreground: var(--color-cream);
+    --background: var(--color-off-white);
+    --foreground: var(--color-black);
   }
 }
 
@@ -43,8 +44,8 @@ body {
   overflow-x: hidden;
 }
 
-/* Custom Selection Style for that premium feel */
+/* Custom Selection Style */
 ::selection {
   background-color: var(--primary);
-  color: black;
+  color: white;
 }

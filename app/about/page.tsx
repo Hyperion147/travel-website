@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Navbar from "@/components/pages/landing/navbar";
+import Footer from "@/components/global/Footer";
 import { FaGlobeAmericas, FaUsers, FaAward, FaLeaf } from "react-icons/fa";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -81,7 +82,7 @@ export default function About() {
           </div>
           <h1 className="about-header text-5xl md:text-7xl font-bold mb-8 tracking-tight leading-tight">
             We are{" "}
-            <span className="text-primary/80 italic font-serif">Travel</span>.{" "}
+            <span className="text-primary/80 italic font-serif">Navixo Travel</span>.{" "}
             <br />
             Redefining Exploration.
           </h1>
@@ -174,9 +175,7 @@ export default function About() {
       </main>
 
       {/* Footer */}
-      <footer className="text-center pb-8 opacity-50 text-xs uppercase tracking-widest">
-        © 2026 Travel Inc. All rights reserved.
-      </footer>
+      <Footer />
     </div>
   );
 }

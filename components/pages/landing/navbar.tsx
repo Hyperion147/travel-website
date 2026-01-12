@@ -1,10 +1,23 @@
 import Link from "next/link";
-import { useState } from "react";
-import { FaAngleRight, FaArrowRight, FaArrowRightArrowLeft } from "react-icons/fa6";
+import { useState, useEffect } from "react";
+import {
+  FaAngleRight,
+  FaArrowRight,
+  FaArrowRightArrowLeft,
+} from "react-icons/fa6";
 
 const Navbar = () => {
   const [isDestinationsOpen, setIsDestinationsOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const navLinks = [
     { name: "Destinations", href: "" },
@@ -12,6 +25,8 @@ const Navbar = () => {
     { name: "About", href: "/about" },
     { name: "Contact", href: "/#cta" },
   ];
+
+  /* ... regions ... */
 
   const regions = [
     {
@@ -51,18 +66,22 @@ const Navbar = () => {
   ];
 
   // Prevent scrolling when mobile menu is open
-  if (typeof window !== "undefined") {
+  useEffect(() => {
     if (isMobileMenuOpen) {
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "auto";
     }
-  }
+  }, [isMobileMenuOpen]);
 
   return (
     <>
       <nav
-        className="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-6 pt-4 md:px-24 transition-colors duration-300"
+        className={`fixed top-0 left-0 w-full z-50 flex items-center justify-between px-6 pt-4 md:px-24 pb-4 transition-all duration-300 ${
+          isScrolled || isDestinationsOpen || isMobileMenuOpen
+            ? "bg-background/80 backdrop-blur-md shadow-sm border-b border-foreground/5 pt-4"
+            : "bg-transparent pt-4"
+        }`}
         onMouseLeave={() => setIsDestinationsOpen(false)}
       >
         {/* Left: Logo */}
@@ -74,7 +93,7 @@ const Navbar = () => {
           }`}
           href="/"
         >
-          Travel
+          <img src="/logos/translogo.png" alt="" className="w-40" />
         </a>
 
         {/* Right: Navigation & CTA (Desktop) */}
@@ -82,7 +101,7 @@ const Navbar = () => {
           className={`hidden md:flex items-center gap-8 px-6 pl-12 py-2 rounded-sm transition-all duration-300 ${
             isDestinationsOpen
               ? "bg-transparent text-primary"
-              : "bg-white/80 backdrop-blur-sm text-black"
+              : "bg-background/80 backdrop-blur-sm text-primary"
           }`}
         >
           <ul className="flex items-center gap-8">
@@ -98,7 +117,7 @@ const Navbar = () => {
                   className={`text-sm font-medium transition-colors relative group ${
                     isDestinationsOpen
                       ? "text-primary hover:text-foreground"
-                      : "text-background"
+                      : "text-primary"
                   }`}
                 >
                   {link.name}

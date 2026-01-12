@@ -18,14 +18,11 @@ export default function Hero() {
   const heroImages = [
     "https://images.unsplash.com/photo-1564507592333-c60657eea523?q=80&w=1920",
     "https://images.unsplash.com/photo-1677211352662-30e7775c7ce8?q=80&w=1920",
-    "https://images.unsplash.com/photo-1628104595861-6d0937a4421b?q=80&w=1920",
     "https://images.unsplash.com/photo-1651073231492-169afcf84f36?q=80&w=1920",
     "https://images.unsplash.com/photo-1606298855672-3efb63017be8?q=80&w=1920",
-    "https://images.unsplash.com/photo-1707893013488-51672ef83425?q=80&w=1920", // Kerala
-    "https://images.unsplash.com/photo-1665413793441-13aedeb062d3?q=80&w=1920", // Varanasi
-    "https://images.unsplash.com/photo-1658406991919-b5ec4b6adb3f?q=80&w=1920", // Ladakh
-    "https://images.unsplash.com/photo-1706961121783-4ae6c933983a?q=80&w=1920", // Jaipur
-    "https://images.unsplash.com/photo-1729922141827-ba9163bfb884?q=80&w=1920", // Rishikesh
+    "https://images.unsplash.com/photo-1707893013488-51672ef83425?q=80&w=1920",
+    "https://images.unsplash.com/photo-1658406991919-b5ec4b6adb3f?q=80&w=1920",
+    "https://images.unsplash.com/photo-1729922141827-ba9163bfb884?q=80&w=1920",
   ];
 
   useEffect(() => {
@@ -122,7 +119,7 @@ export default function Hero() {
                 <path
                   className="grid-line hidden md:block"
                   d="M 5 0 Q -10 50 5 100"
-                  stroke="white"
+                  stroke="black"
                   strokeWidth="2"
                   strokeOpacity="0.6"
                   vectorEffect="non-scaling-stroke"
@@ -132,7 +129,7 @@ export default function Hero() {
                 <path
                   className="grid-line"
                   d="M 16 0 Q 8 50 16 100"
-                  stroke="white"
+                  stroke="black"
                   strokeWidth="2"
                   strokeOpacity="0.6"
                   vectorEffect="non-scaling-stroke"
@@ -142,7 +139,7 @@ export default function Hero() {
                 <path
                   className="grid-line"
                   d="M 27 0 Q 22 50 27 100"
-                  stroke="white"
+                  stroke="black"
                   strokeWidth="2"
                   strokeOpacity="0.6"
                   vectorEffect="non-scaling-stroke"
@@ -152,7 +149,7 @@ export default function Hero() {
                 <path
                   className="grid-line"
                   d="M 39 0 Q 36 50 39 100"
-                  stroke="white"
+                  stroke="black"
                   strokeWidth="2"
                   strokeOpacity="0.6"
                   vectorEffect="non-scaling-stroke"
@@ -165,7 +162,7 @@ export default function Hero() {
                   y1="0"
                   x2="50"
                   y2="100"
-                  stroke="white"
+                  stroke="black"
                   strokeWidth="2"
                   strokeOpacity="0.6"
                   vectorEffect="non-scaling-stroke"
@@ -175,7 +172,7 @@ export default function Hero() {
                 <path
                   className="grid-line"
                   d="M 61 0 Q 64 50 61 100"
-                  stroke="white"
+                  stroke="black"
                   strokeWidth="2"
                   strokeOpacity="0.6"
                   vectorEffect="non-scaling-stroke"
@@ -185,7 +182,7 @@ export default function Hero() {
                 <path
                   className="grid-line"
                   d="M 73 0 Q 78 50 73 100"
-                  stroke="white"
+                  stroke="black"
                   strokeWidth="2"
                   strokeOpacity="0.6"
                   vectorEffect="non-scaling-stroke"
@@ -195,7 +192,7 @@ export default function Hero() {
                 <path
                   className="grid-line"
                   d="M 84 0 Q 92 50 84 100"
-                  stroke="white"
+                  stroke="black"
                   strokeWidth="2"
                   strokeOpacity="0.6"
                   vectorEffect="non-scaling-stroke"
@@ -205,7 +202,7 @@ export default function Hero() {
                 <path
                   className="grid-line hidden md:block"
                   d="M 95 0 Q 110 50 95 100"
-                  stroke="white"
+                  stroke="black"
                   strokeWidth="2"
                   strokeOpacity="0.6"
                   vectorEffect="non-scaling-stroke"
@@ -216,7 +213,7 @@ export default function Hero() {
 
           <div className="relative z-10 flex flex-col items-center max-md:px-4">
             <div className="border border-foreground/10 bg-background/60 backdrop-blur-3xl px-4 py-2 md:px-6 rounded-full mb-6">
-              <span className="text-primary text-[10px] md:text-xs font-bold uppercase tracking-[0.2em]">
+              <span className="text-foreground text-[10px] md:text-xs font-bold uppercase tracking-[0.2em]">
                 Explore India
               </span>
             </div>

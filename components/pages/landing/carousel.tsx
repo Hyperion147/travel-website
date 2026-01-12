@@ -53,16 +53,9 @@ const Carousel = () => {
       location: "Agra",
     },
     {
-      title: "Golden Temple",
-      image:
-        "https://images.unsplash.com/photo-1677211352662-30e7775c7ce8?q=80&w=800",
-      desc: "The holiest Gurdwara of Sikhism, covered in gold leaf.",
-      location: "Amritsar",
-    },
-    {
       title: "Konark Sun Temple",
       image:
-        "https://images.unsplash.com/photo-1628104595861-6d0937a4421b?q=80&w=800",
+        "https://images.unsplash.com/photo-1677211352662-30e7775c7ce8?q=80&w=800",
       desc: "A 13th-century CE sun temple known for its Kalinga architecture.",
       location: "Odisha",
     },

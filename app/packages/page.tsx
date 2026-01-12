@@ -298,7 +298,7 @@ export default function Packages() {
       <main className="flex-1 pt-32 pb-12 px-6 md:px-12 max-w-8xl mx-auto w-full">
         {/* Header */}
         <header className="text-center flex flex-col items-center pb-12">
-          <div className="page-header-item inline-block border border-foreground/10 bg-white/5 backdrop-blur-md px-6 py-2 rounded-full mb-6">
+          <div className="page-header-item inline-block border border-foreground/10 bg-foreground/5 backdrop-blur-md px-6 py-2 rounded-full mb-6">
             <span className="text-primary text-xs font-bold uppercase tracking-[0.2em]">
               Curated Experiences
             </span>
@@ -325,7 +325,7 @@ export default function Packages() {
                 setSelectedRegion(e.target.value);
                 setSelectedCity("All Cities"); // Reset city on region change
               }}
-              className="pl-10 pr-8 py-3 bg-secondary/10 border border-foreground/10 rounded-sm focus:outline-none focus:border-primary appearance-none text-sm font-bold uppercase tracking-wider cursor-pointer hover:bg-secondary/20 transition-colors min-w-[200px]"
+              className="pl-10 pr-8 py-3 bg-foreground/5 border border-foreground/10 rounded-sm focus:outline-none focus:border-primary appearance-none text-sm font-bold uppercase tracking-wider cursor-pointer hover:bg-foreground/10 transition-colors min-w-[200px]"
             >
               {regions.map((r) => (
                 <option key={r} value={r}>
@@ -342,7 +342,7 @@ export default function Packages() {
             <select
               value={selectedCity}
               onChange={(e) => setSelectedCity(e.target.value)}
-              className="pl-10 pr-8 py-3 bg-secondary/10 border border-foreground/10 rounded-sm focus:outline-none focus:border-primary appearance-none text-sm font-bold uppercase tracking-wider cursor-pointer hover:bg-secondary/20 transition-colors min-w-[200px]"
+              className="pl-10 pr-8 py-3 bg-foreground/5 border border-foreground/10 rounded-sm focus:outline-none focus:border-primary appearance-none text-sm font-bold uppercase tracking-wider cursor-pointer hover:bg-foreground/10 transition-colors min-w-[200px]"
             >
               {/* Filter cities to only show those in selected region if relevant, or all */}
               {cities
@@ -397,7 +397,7 @@ export default function Packages() {
                       {pkg.title}
                     </h2>
 
-                    <div className="flex items-center gap-3 text-foreground/70 text-sm mb-6 bg-secondary/10 w-fit px-3 py-1.5 rounded-sm">
+                    <div className="flex items-center gap-3 text-foreground/70 text-sm mb-6 bg-foreground/5 w-fit px-3 py-1.5 rounded-sm">
                       <FaHotel className="text-primary" />
                       <span className="font-medium">{pkg.hotel}</span>
                     </div>

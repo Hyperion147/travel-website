@@ -20,7 +20,7 @@ export default function Footer() {
               href="/"
               className="text-2xl font-bold tracking-tighter text-white"
             >
-              Travel<span className="text-primary">.</span>
+              <img src="/logos/translogo.png" alt="" className="w-40" />
             </Link>
             <p className="text-sm leading-relaxed text-white/60">
               Curating exceptional journeys across India. We believe in travel
@@ -114,11 +114,8 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-4">
                 <FaEnvelope className="text-primary shrink-0" />
-                <a
-                  href="#"
-                  className="hover:text-primary"
-                >
-                  hello@travel.com
+                <a href="#" className="hover:text-primary">
+                  hello@navixotravel.com
                 </a>
               </li>
             </ul>
@@ -127,10 +124,7 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-white/40">
-          <p>
-            &copy; {new Date().getFullYear()} Travels. All rights
-            reserved.
-          </p>
+          <p>&copy; {new Date().getFullYear()} Navixo Travel. All rights reserved.</p>
           <div className="flex gap-8">
             <a href="#" className="hover:text-white transition-colors">
               Sitemap
