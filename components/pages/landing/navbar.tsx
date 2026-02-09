@@ -3,7 +3,6 @@ import { useState, useEffect } from "react";
 import {
   FaAngleRight,
   FaArrowRight,
-  FaArrowRightArrowLeft,
 } from "react-icons/fa6";
 
 const Navbar = () => {
@@ -93,7 +92,7 @@ const Navbar = () => {
           }`}
           href="/"
         >
-          <img src="/logos/translogo.png" alt="" className="w-40" />
+          Travel.
         </a>
 
         {/* Right: Navigation & CTA (Desktop) */}

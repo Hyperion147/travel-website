@@ -82,7 +82,7 @@ export default function About() {
           </div>
           <h1 className="about-header text-5xl md:text-7xl font-bold mb-8 tracking-tight leading-tight">
             We are{" "}
-            <span className="text-primary/80 italic font-serif">Navixo Travel</span>.{" "}
+            <span className="text-primary/80 italic font-serif">Travel</span>.{" "}
             <br />
             Redefining Exploration.
           </h1>
